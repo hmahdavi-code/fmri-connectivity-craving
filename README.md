@@ -10,11 +10,11 @@ DOI: [10.1002/brb3.70991](https://doi.org/10.1002/brb3.70991)
 
 ## Overview
 
-This repository provides research code and a modular implementation of computational methods associated with the published study, including:
+This repository provides a modular implementation of computational methods associated with the published study, including:
 
 - Machine-learning-based craving prediction
-- Dimensionality reduction using principal component analysis (PCA)
-- Comparison of predictive models
+- Principal component analysis (PCA)
+- Predictive model comparison
 - Participant-level cross-validation
 - Permutation-based statistical evaluation
 - Classification of high and low craving states
@@ -23,9 +23,8 @@ This repository provides research code and a modular implementation of computati
 
 ## Repository Structure
 
-- `original_scripts/`: Original research and exploratory analysis scripts.
-- `src/craving_fmri/`: Reconstructed modular implementation of the computational methods.
-- `docs/`: Methodological documentation and correspondence between the publication and software implementation.
+- `src/craving_fmri/`: Core computational modules.
+- `docs/`: Methodological and implementation documentation.
 - `examples/`: Synthetic datasets and demonstration workflows.
 - `tests/`: Automated software tests.
 
@@ -65,19 +64,15 @@ craving-fmri --data YOUR_DATA.csv --task weights --components 100
 
 ## Reproducibility and Limitations
 
-This repository includes original research scripts and a reconstructed modular implementation intended to improve accessibility and reuse.
+This implementation is designed to facilitate accessibility, methodological exploration, and reuse across neuroimaging studies.
 
-The reconstructed implementation has not been validated to reproduce the exact numerical results reported in the publication. Certain methodological components, including classification threshold selection and permutation procedures, differ from the published workflow. Permutation assumptions should be evaluated before inferential use.
+The software has not been validated to reproduce the exact numerical results reported in the associated publication. The current implementation uses a fixed classification threshold of 2.5 for high and low craving states and includes adaptations to the permutation procedure. Statistical assumptions should be evaluated before inferential use.
 
-Model-weight estimation uses all supplied observations; independent holdout data should therefore be excluded from model fitting. Atlas-based regional interpretation requires an appropriately aligned voxel-to-region mapping.
+Independent holdout data should be excluded from model-weight estimation. Atlas-based regional interpretation requires an appropriately aligned voxel-to-region mapping.
 
-Additional methodological details and implementation differences are documented in `docs/PAPER_TO_CODE.md`.
+## Data Availability
 
-## Data Availability and Privacy
-
-The original clinical and neuroimaging datasets are not included in this repository. Synthetic data are provided exclusively for demonstration and software testing.
-
-Users should use appropriately approved and deidentified datasets for their own analyses.
+Clinical and neuroimaging datasets are not distributed with this repository. Synthetic data are provided for demonstration and software testing.
 
 ## Citation
 
