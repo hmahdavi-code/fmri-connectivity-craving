@@ -52,8 +52,4 @@ demonstration assumes 40 participants with 8 consecutive samples each and
 - No participant data or original MAT files are distributed.
 - This repository is for research-method transparency, not clinical use.
 
-## Attribution
 
-Prepared from the author's original functional-connectivity modeling
-notebooks. If linking from an NIH R50 Research Strategy, describe this as
-an open research-code repository rather than a validated software package.
