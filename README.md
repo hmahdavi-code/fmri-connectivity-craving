@@ -1,81 +1,81 @@
-# fMRI Craving Prediction
+# fMRI Connectivity-Based Craving Prediction
 
-Research software for machine-learning-based prediction of subjective craving from task-based fMRI drug cue reactivity data in individuals with methamphetamine use disorder.
-
-## Associated Publication
-
-Mahdavi-Doost et al. (2025). **Craving Prediction From fMRI Drug Cue Reactivity in Methamphetamine Use Disorder: A Parsimonious Neurobiological Model.** *Brain and Behavior*.
-
-DOI: [10.1002/brb3.70991](https://doi.org/10.1002/brb3.70991)
+Research software for machine-learning-based prediction of subjective craving using fMRI functional connectivity features.
 
 ## Overview
 
-This repository provides a modular implementation of computational methods associated with the published study, including:
+This repository provides a modular implementation of computational methods for functional connectivity analysis and predictive modeling, including:
 
-- Machine-learning-based craving prediction
+- Functional connectivity feature extraction and vectorization
 - Principal component analysis (PCA)
-- Predictive model comparison
+- ANOVA-based feature selection
+- Machine-learning-based regression and classification
 - Participant-level cross-validation
-- Permutation-based statistical evaluation
-- Classification of high and low craving states
-- Classification of drug-related and neutral cues
-- Model-weight interpretation
+- Predictive performance evaluation
+
+The workflow is designed to support methodological exploration and reuse in addiction neuroscience and clinical neuroimaging research.
 
 ## Repository Structure
 
-- `src/craving_fmri/`: Core computational modules.
-- `docs/`: Methodological and implementation documentation.
-- `examples/`: Synthetic datasets and demonstration workflows.
-- `tests/`: Automated software tests.
+- `src/brainnetome_connectivity.py`: Core computational methods for connectivity-based regression and classification.
+- `tests/`: Automated software testing using synthetic data.
+- `requirements.txt`: Python software dependencies.
 
-## Quick Start
+## Installation
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -e '.[full]'
-python examples/make_synthetic.py
-python -m pytest -q
-craving-fmri --data examples/synthetic_blocks.csv --task regression --components 4 --output results/demo
-craving-fmri --data examples/synthetic_blocks.csv --task compare --quick --folds 5
+python -m pip install -r requirements.txt
+```
+
+## Available Analyses
+
+### PCA-Based Regression
+
+```bash
+python -m src.brainnetome_connectivity --mat YOUR_DATA.mat --task regression --method pca
+```
+
+### ANOVA-Based Regression
+
+```bash
+python -m src.brainnetome_connectivity --mat YOUR_DATA.mat --task regression --method anova
+```
+
+### Classification
+
+```bash
+python -m src.brainnetome_connectivity --mat YOUR_DATA.mat --task classification
 ```
 
 ## Input Format
 
-The command-line interface accepts CSV files containing:
+The current implementation accepts MATLAB data files containing:
 
-- `subject_id`: Participant identifier
-- `craving`: Craving rating (1–4)
-- `cue_type`: Cue category (0 = neutral, 1 = drug)
-- `voxel_0`, `voxel_1`, ...: Neuroimaging features
+- `Z_in`: Functional connectivity matrices.
+- `b_in`: Craving ratings.
 
-Each row represents a task block. Blocks should be consistently ordered within each participant for sequence-based permutation analyses.
+The workflow operates on 246 × 246 connectivity matrices, corresponding to 30,135 unique undirected connectivity features after excluding self-connections.
 
-## Available Analyses
+The current implementation assumes 40 participants with eight consecutive observations per participant. Participant ordering and atlas correspondence should be verified before analysis.
 
-```bash
-craving-fmri --data YOUR_DATA.csv --task regression --components 100
-craving-fmri --data YOUR_DATA.csv --task compare
-craving-fmri --data YOUR_DATA.csv --task permutation --permutations 1000
-craving-fmri --data YOUR_DATA.csv --task high_low --components 50
-craving-fmri --data YOUR_DATA.csv --task cue --components 100
-craving-fmri --data YOUR_DATA.csv --task weights --components 100
-```
+## Methodological Considerations
+
+Participant-level cross-validation is used to maintain separation between training and testing participants.
+
+Dimensionality reduction, feature selection, and model selection should be performed within training folds to prevent information leakage.
+
+The current implementation uses fixed model configurations. Nested cross-validation should be considered when performing hyperparameter optimization.
 
 ## Reproducibility and Limitations
 
-This implementation is designed to facilitate accessibility, methodological exploration, and reuse across neuroimaging studies.
+This implementation is intended to facilitate methodological exploration, accessibility, and reuse of functional connectivity modeling approaches.
 
-The software has not been validated to reproduce the exact numerical results reported in the associated publication. The current implementation uses a fixed classification threshold of 2.5 for high and low craving states and includes adaptations to the permutation procedure. Statistical assumptions should be evaluated before inferential use.
+The software has not been validated to reproduce previous numerical research results. The current implementation does not provide permutation-based statistical inference. Such analyses require appropriate consideration of repeated measurements and exchangeability assumptions.
 
-Independent holdout data should be excluded from model-weight estimation. Atlas-based regional interpretation requires an appropriately aligned voxel-to-region mapping.
+This software is intended for research purposes and is not designed for clinical decision-making.
 
 ## Data Availability
 
-Clinical and neuroimaging datasets are not distributed with this repository. Synthetic data are provided for demonstration and software testing.
+Clinical and neuroimaging datasets are not distributed with this repository. Synthetic data are used for software testing.
 
-## Citation
-
-If you use this software in your research, please cite the associated publication:
-
-Mahdavi-Doost et al. (2025). Craving Prediction From fMRI Drug Cue Reactivity in Methamphetamine Use Disorder: A Parsimonious Neurobiological Model. *Brain and Behavior*. https://doi.org/10.1002/brb3.70991
+Users should use appropriately approved and deidentified datasets for their own analyses.
