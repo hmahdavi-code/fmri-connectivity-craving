@@ -64,15 +64,12 @@ Participant-level cross-validation is used to maintain separation between traini
 
 Dimensionality reduction, feature selection, and model selection should be performed within training folds to prevent information leakage.
 
-The current implementation uses fixed model configurations. Nested cross-validation should be considered when performing hyperparameter optimization.
+The current implementation uses fixed model configurations. Cross-validation should be considered when performing hyperparameter optimization.
 
 ## Reproducibility and Limitations
 
 This implementation is intended to facilitate methodological exploration, accessibility, and reuse of functional connectivity modeling approaches.
 
-The software has not been validated to reproduce previous numerical research results. The current implementation does not provide permutation-based statistical inference. Such analyses require appropriate consideration of repeated measurements and exchangeability assumptions.
-
-This software is intended for research purposes and is not designed for clinical decision-making.
 
 ## Data Availability
 
